@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antônio Carlos Mouro | Estrategista de Marketing</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-base: #121212; 
+            --bg-surface: #1e1e1e; 
+            --bg-surface-hover: #2a2a2a;
+            --text-primary: #f5f5f5; 
+            --text-secondary: #a0a0a0; 
+            --accent: #c5a880; 
+            --border-color: #333333;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+            margin: 1.5rem auto 3rem;
+        }
+
+        section {
+            padding: 6rem 10%;
+        }
+
+        /* Hero / Header */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            border-bottom: 1px solid var(--border-color);
+            background: radial-gradient(circle at center, #1a1a1a 0%, #121212 100%);
+        }
+
+        .hero-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--bg-base);
+        }
+
+        /* Sobre Mim */
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: justify;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Experiência Profissional Grid */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .expertise-card {
+            background-color: var(--bg-surface);
+            padding: 2.5rem;
+            border-top: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .expertise-card:hover {
+            border-top: 2px solid var(--accent);
+            background-color: var(--bg-surface-hover);
+            transform: translateY(-5px);
+        }
+
+        .expertise-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .expertise-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Portfólio */
+        .portfolio-section {
+            background-color: var(--bg-surface);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            border: 1px solid var(--border-color);
+            padding: 3rem;
+            transition: border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-base);
+        }
+
+        .portfolio-item:hover {
+            border-color: var(--accent);
+        }
+
+        .portfolio-logo {
+            height: 60px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .portfolio-logo img {
+            max-height: 100%;
+            max-width: 200px;
+            object-fit: contain;
+        }
+
+        .portfolio-item span {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-item p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .project-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-links a i {
+            font-size: 1.1rem;
+        }
+
+        .project-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Contato */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .contact-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 1rem 2.5rem;
+            background-color: var(--accent);
+            color: var(--bg-base);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .contact-links a i {
+            font-size: 1.3rem;
+        }
+
+        .contact-links a:hover {
+            background-color: #d8c09d;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            section { padding: 4rem 5%; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="hero-subtitle">Visão Estratégica. Foco em Performance.</span>
+        <h1>Antônio Carlos Mouro</h1>
+        <p>Estrategista de marketing e empreendedor focado na construção, organização e crescimento de marcas no ambiente digital.</p>
+        <a href="#projetos" class="btn-outline">Conheça meu trabalho</a>
+    </header>
+
+    <section id="sobre">
+        <h2 class="section-title">Sobre Mim</h2>
+        <div class="about-text">
+            <p>Com experiência prática liderando negócios próprios, atuo desde o desenvolvimento de identidade e posicionamento até a implementação de estratégias de vendas, tráfego pago, e-commerce e materiais comerciais.</p>
+            <br>
+            <p>Meu diferencial está na <strong>visão 360º do negócio</strong>: não penso apenas em design ou campanhas isoladas, mas em estrutura, processo, percepção de marca e crescimento sustentável. Trabalho de forma estratégica, com execução detalhista e foco em performance, transformando marcas desorganizadas em operações profissionais, claras e competitivas.</p>
+        </div>
+
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <h3>Gestão e Estratégia</h3>
+                <p>Construção e fortalecimento de marcas, definindo identidade visual, posicionamento, linguagem, percepção de valor e organização de portfólio comercial.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>E-commerce</h3>
+                <p>Desenvolvimento e otimização de lojas virtuais, organização de catálogo, estruturação de páginas estratégicas, melhoria de experiência do usuário e foco em conversão.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Performance</h3>
+                <p>Planejamento e execução de campanhas pagas (Meta Ads), análise de métricas, testes criativos e otimização voltada para ROI e crescimento sustentável.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Estratégia B2B</h3>
+                <p>Criação de catálogos estratégicos, portfólios comerciais e materiais de venda voltados para lojistas e parceiros comerciais.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="portfolio-section">
+        <h2 class="section-title">Projetos Recentes</h2>
+        <p class="section-subtitle">Todos os websites abaixo foram 100% desenvolvidos por mim, aliados a estratégias de marketing de alta performance.</p>
+        
+        <div class="portfolio-grid">
+            
+            <div class="portfolio-item">
+                <div class="portfolio-logo">
+                    <img src="https://cdn.shopify.com/s/files/1/0709/2181/4289/files/logo-quadrado-fundo-preto_88de8c17-ab4f-4ac5-bd31-09e2a251e6c6.png?v=1756218817" alt="Logo Dhera">
+                </div>
+                <span>E-commerce & Varejo</span>
+                <p>Desenvolvimento integral do e-commerce, englobando desde a estruturação técnica até a gestão estratégica de redes sociais. Liderança completa nas campanhas de vendas, com atuação de ponta a ponta: da ideação e criação à análise aprofundada de dados e performance.</p>
+                <div class="project-links">
+                    <a href="https://www.dhera.com.br" target="_blank"><i class="fa-solid fa-globe"></i> Website</a>
+                    <a href="https://instagram.com/dhera_brand" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-logo">
+                    <img src="https://cdn.shopify.com/s/files/1/0454/5845/6736/files/Logo-chumbada-OFICIAL-horizonatal-2_f758e5db-514c-4559-8549-94cd56f40ef7.png?v=1756759937" alt="Logo Chumbada Oficial">
+                </div>
+                <span>Direção de Marketing 360º</span>
+                <p>Responsável pela criação de toda a identidade visual da marca, além do gerenciamento contínuo do posicionamento nas redes sociais e estruturação de campanhas de tráfego e conversão online.</p>
+                <div class="project-links">
+                    <a href="https://chumbada.com.br" target="_blank"><i class="fa-solid fa-globe"></i> Website</a>
+                    <a href="https://instagram.com/chumbada_oficial" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-logo">
+                    <img src="https://cdn.shopify.com/s/files/1/0709/2181/4289/files/logo-grimora-fundo-preto.png?v=1768012377" alt="Logo Agência Grimora">
+                </div>
+                <span>Institucional & Branding</span>
+                <p>Criação completa da identidade visual e desenvolvimento de ponta a ponta do website institucional. O projeto reflete um posicionamento premium, alinhando design estratégico à presença digital da agência.</p>
+                <div class="project-links">
+                    <a href="https://grimora.com.br" target="_blank"><i class="fa-solid fa-globe"></i> Website</a>
+                    <a href="https://instagram.com/grimora_mkt" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-logo">
+                    <img src="https://i.postimg.cc/xTfV4crZ/logo-principal-horizontal.jpg" alt="Logo Equilibrium" style="border-radius: 4px;">
+                </div>
+                <span>Web & Performance</span>
+                <p>Desenvolvimento integral do website voltado para conversão e usabilidade. Atuação paralela na gestão estratégica de tráfego pago e construção de campanhas focadas em captação e resultados comerciais.</p>
+                <div class="project-links">
+                    <a href="http://equilibriumecocenter.com.br/" target="_blank"><i class="fa-solid fa-globe"></i> Website</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="contact-section">
+        <h2 class="section-title">Vamos Conversar?</h2>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+            Seja para estruturar o seu negócio, otimizar sua operação digital ou discutir novas estratégias de crescimento.
+        </p>
+        <div class="contact-links">
+            <a href="https://wa.me/5511945948096" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Antônio Carlos Mouro. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
